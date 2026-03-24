@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>LectoTest Niños</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F0F4FF;
+  --card: #FFFFFF;
+  --p1: #FF6B6B; --p2: #FF8E53;
+  --s1: #43E97B; --s2: #38F9D7;
+  --b1: #667EEA; --b2: #764BA2;
+  --y1: #F9F047; --y2: #FFA500;
+  --text: #1A1A2E; --muted: #7B8CC8;
+  --shadow: 0 8px 32px rgba(102,126,234,.18);
+  --r: 22px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Baloo 2',cursive;background:var(--bg);color:var(--text);min-height:100vh;max-width:440px;margin:0 auto;overflow-x:hidden;position:relative;}
+
+/* Fondo animado */
+.bg-stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.7;transform:scale(1.3)}}
+
+/* Screens */
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:20px 18px 50px;position:relative;z-index:1;animation:slideUp .4s ease;}
+.screen.active{display:flex;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Header */
+.hdr{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.logo{font-family:'Fredoka One',cursive;font-size:24px;background:linear-gradient(135deg,var(--p1),var(--b1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.prog-wrap{flex:1;margin:0 10px;height:10px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.08);}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--p1),var(--b1));border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.step-lbl{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 18px;width:100%;margin-bottom:16px;}
+.card-title{font-family:'Fredoka One',cursive;font-size:20px;margin-bottom:14px;}
+
+/* Buttons */
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-family:'Baloo 2',cursive;font-size:17px;font-weight:800;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.btn:active{transform:scale(.96);}
+.btn-go{background:linear-gradient(135deg,var(--p1),var(--p2));color:white;box-shadow:0 6px 20px rgba(255,107,107,.38);}
+.btn-go2{background:linear-gradient(135deg,var(--b1),var(--b2));color:white;box-shadow:0 6px 20px rgba(102,126,234,.38);}
+.btn-next{background:linear-gradient(135deg,var(--s1),var(--s2));color:white;box-shadow:0 6px 20px rgba(67,233,123,.38);}
+
+/* Inputs */
+.inp{width:100%;padding:13px 15px;border:2.5px solid #E0E7FF;border-radius:12px;font-family:'Baloo 2',cursive;font-size:16px;color:var(--text);background:#FAFBFF;outline:none;transition:border-color .2s;}
+.inp:focus{border-color:var(--b1);}
+.sel{width:100%;padding:13px 15px;border:2.5px solid #E0E7FF;border-radius:12px;font-family:'Baloo 2',cursive;font-size:16px;background:#FAFBFF;outline:none;}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;display:block;letter-spacing:.5px;}
+.fg{margin-bottom:14px;}
+
+/* Age group selector */
+.age-groups{display:flex;gap:10px;width:100%;margin-bottom:20px;}
+.age-group-btn{flex:1;padding:14px 6px;border-radius:18px;border:3px solid transparent;cursor:pointer;text-align:center;transition:all .2s;background:white;box-shadow:0 4px 14px rgba(0,0,0,.08);}
+.age-group-btn .age-emoji{font-size:32px;display:block;margin-bottom:4px;}
+.age-group-btn .age-range{font-family:'Fredoka One',cursive;font-size:14px;color:var(--muted);}
+.age-group-btn .age-name{font-size:12px;color:var(--muted);margin-top:2px;}
+.age-group-btn.sel-g1{border-color:#FFB347;background:linear-gradient(135deg,#FFF3E0,#FFE0B2);}
+.age-group-btn.sel-g2{border-color:var(--b1);background:linear-gradient(135deg,#EEF2FF,#E0E7FF);}
+.age-group-btn.sel-g3{border-color:var(--p1);background:linear-gradient(135deg,#FFF0F0,#FFE0E0);}
+
+/* Instruction banner */
+.instr{border-radius:16px;padding:14px 16px;width:100%;margin-bottom:14px;color:white;}
+.instr.blue{background:linear-gradient(135deg,var(--b1),var(--b2));}
+.instr.green{background:linear-gradient(135deg,var(--s1),var(--s2));}
+.instr.pink{background:linear-gradient(135deg,var(--p1),var(--p2));}
+.instr-title{font-family:'Fredoka One',cursive;font-size:19px;margin-bottom:3px;}
+.instr-sub{font-size:13px;opacity:.9;line-height:1.5;}
+
+.qnum{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:10px;}
+
+/* COUNTDOWN */
+.cdown{width:58px;height:58px;border-radius:50%;background:white;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:26px;color:var(--b1);margin:0 auto 10px;border:4px solid var(--b1);transition:color .2s,border-color .2s;}
+.cdown.urg{color:var(--p1);border-color:var(--p1);animation:pump .5s ease-in-out infinite;}
+@keyframes pump{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+/* ==================== JUEGOS BEBÉ (2-3) ==================== */
+/* Juego: Toca el Animal */
+.animals-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;margin-bottom:16px;}
+.animal-btn{background:white;border-radius:20px;box-shadow:var(--shadow);border:4px solid transparent;padding:20px 10px;cursor:pointer;text-align:center;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.animal-btn:active{transform:scale(.94);}
+.animal-btn .anim-emoji{font-size:64px;line-height:1;}
+.animal-btn .anim-name{font-family:'Fredoka One',cursive;font-size:18px;color:var(--muted);}
+.animal-btn.correct{border-color:var(--s1);background:linear-gradient(135deg,#F0FFF8,#DCFCE7);animation:bounce .4s ease;}
+.animal-btn.wrong{border-color:var(--p1);background:linear-gradient(135deg,#FFF5F5,#FEE2E2);animation:shake .3s ease;}
+@keyframes bounce{0%{transform:scale(1)}40%{transform:scale(1.15)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Juego: Sonido Animal */
+.sound-card{background:white;border-radius:24px;box-shadow:var(--shadow);padding:30px;text-align:center;width:100%;margin-bottom:18px;}
+.sound-emoji{font-size:90px;display:block;margin-bottom:10px;animation:float 2.5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.sound-question{font-family:'Fredoka One',cursive;font-size:22px;color:var(--b1);}
+.sound-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;}
+.sound-opt{background:white;border-radius:16px;border:3.5px solid #E0E7FF;padding:16px 8px;cursor:pointer;text-align:center;transition:all .2s;}
+.sound-opt .so-emoji{font-size:48px;}
+.sound-opt .so-label{font-family:'Fredoka One',cursive;font-size:15px;color:var(--muted);margin-top:4px;}
+.sound-opt.correct{border-color:var(--s1);background:#F0FFF8;}
+.sound-opt.wrong{border-color:var(--p1);background:#FFF5F5;animation:shake .3s ease;}
+
+/* Juego: Colores */
+.color-target{width:140px;height:140px;border-radius:50%;margin:10px auto 20px;box-shadow:0 8px 32px rgba(0,0,0,.2);transition:all .3s;}
+.colors-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+.color-choice{width:72px;height:72px;border-radius:50%;cursor:pointer;border:5px solid transparent;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.color-choice:active{transform:scale(.9);}
+.color-choice.correct{border-color:#1A1A2E;transform:scale(1.15);}
+.color-choice.wrong{animation:shake .3s ease;opacity:.5;}
+
+/* Juego: Formas */
+.shapes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;margin-bottom:16px;}
+.shape-btn{background:white;border-radius:18px;box-shadow:var(--shadow);border:4px solid transparent;padding:22px 10px;cursor:pointer;text-align:center;transition:all .25s;}
+.shape-btn svg{width:70px;height:70px;}
+.shape-btn .sh-name{font-family:'Fredoka One',cursive;font-size:16px;color:var(--muted);margin-top:6px;}
+.shape-btn.correct{border-color:var(--s1);background:#F0FFF8;animation:bounce .4s ease;}
+.shape-btn.wrong{border-color:var(--p1);background:#FFF5F5;animation:shake .3s ease;}
+
+/* ==================== JUEGOS NIÑO (4-6) ==================== */
+/* Juego: Sílabas */
+.syllable-display{background:white;border-radius:20px;box-shadow:var(--shadow);padding:24px;text-align:center;width:100%;margin-bottom:16px;}
+.syl-big{font-family:'Fredoka One',cursive;font-size:80px;color:var(--b1);line-height:1;}
+.syl-hint{font-size:14px;color:var(--muted);margin-top:6px;}
+.syl-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-bottom:16px;}
+.syl-btn{background:white;border:3px solid #E0E7FF;border-radius:14px;padding:18px;font-family:'Fredoka One',cursive;font-size:28px;cursor:pointer;text-align:center;color:var(--text);transition:all .2s;}
+.syl-btn.correct{border-color:var(--s1);background:#F0FFF8;color:var(--s1);}
+.syl-btn.wrong{border-color:var(--p1);background:#FFF5F5;color:var(--p1);animation:shake .3s ease;}
+
+/* Juego: Imagen a Sílaba */
+.img2syl-card{background:white;border-radius:20px;box-shadow:var(--shadow);padding:24px 16px;text-align:center;width:100%;margin-bottom:16px;}
+.img2syl-emoji{font-size:90px;display:block;margin-bottom:8px;}
+.img2syl-name{font-family:'Fredoka One',cursive;font-size:26px;color:var(--b1);}
+.img2syl-question{font-size:15px;color:var(--muted);margin-top:4px;}
+
+/* Juego: Patrón de color/forma */
+.pattern-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:white;border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px;}
+.pat-item{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;}
+.pat-item.blank{background:#F3F4F6;border:3px dashed #CBD5E1;}
+.pattern-opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.pat-opt{width:68px;height:68px;border-radius:14px;border:3.5px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:36px;transition:all .2s;background:white;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.pat-opt.correct{border-color:var(--s1);background:#F0FFF8;animation:bounce .4s ease;}
+.pat-opt.wrong{border-color:var(--p1);background:#FFF5F5;animation:shake .3s ease;}
+
+/* ==================== JUEGOS MAYOR (7-12) ==================== */
+/* letra espejo, palabras, texto inverso */
+.letters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-bottom:16px;}
+.letter-card{background:white;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);border:3.5px solid transparent;padding:18px 6px;cursor:pointer;text-align:center;transition:all .2s;}
+.letter-card .lc-big{font-family:'Fredoka One',cursive;font-size:50px;line-height:1;color:var(--text);}
+.letter-card.correct{border-color:var(--s1);background:#F0FFF8;}
+.letter-card.wrong{border-color:var(--p1);background:#FFF5F5;animation:shake .3s ease;}
+.letter-card.disabled{pointer-events:none;opacity:.6;}
+
+.word-show{background:white;border-radius:18px;box-shadow:var(--shadow);padding:26px;text-align:center;width:100%;margin-bottom:16px;}
+.word-big{font-family:'Fredoka One',cursive;font-size:48px;color:var(--b1);letter-spacing:3px;}
+.word-opts{display:flex;flex-direction:column;gap:10px;width:100%;margin-bottom:16px;}
+.word-opt{background:white;border:3px solid #E0E7FF;border-radius:14px;padding:14px;font-family:'Fredoka One',cursive;font-size:22px;cursor:pointer;text-align:center;transition:all .2s;}
+.word-opt.correct{border-color:var(--s1);background:#F0FFF8;color:var(--s1);}
+.word-opt.wrong{border-color:var(--p1);background:#FFF5F5;animation:shake .3s ease;}
+
+.write-area{background:white;border-radius:18px;box-shadow:var(--shadow);padding:20px;width:100%;margin-bottom:14px;}
+.write-prompt{font-size:15px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+.write-word{font-family:'Fredoka One',cursive;font-size:36px;color:var(--b1);margin-bottom:12px;}
+.write-inp{width:100%;min-height:70px;border:2.5px solid #E0E7FF;border-radius:12px;padding:12px;font-size:20px;font-family:'Baloo 2',cursive;resize:none;outline:none;color:var(--text);}
+.write-inp:focus{border-color:var(--b1);}
+
+/* Canvas */
+.draw-canvas{width:100%;border-radius:18px;background:white;box-shadow:var(--shadow);touch-action:none;display:block;border:3px dashed var(--b1);}
+.draw-ctrl{display:flex;gap:10px;margin:10px 0;justify-content:center;align-items:center;}
+.dcol{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s;}
+.dcol.active{border-color:#1A1A2E;transform:scale(1.2);}
+.dclr{padding:6px 14px;border-radius:99px;border:2px solid var(--p1);color:var(--p1);font-size:13px;font-weight:700;cursor:pointer;background:white;font-family:'Baloo 2',cursive;}
+
+/* FEEDBACK OVERLAY */
+.fb-overlay{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .15s;}
+.fb-overlay.show{opacity:1;}
+.fb-inner{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.fb-emoji{font-size:100px;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+.fb-msg{font-family:'Fredoka One',cursive;font-size:28px;color:white;background:rgba(0,0,0,.55);padding:10px 24px;border-radius:99px;backdrop-filter:blur(8px);}
+@keyframes popIn{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+
+/* CONFETTI */
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:998;overflow:hidden;}
+.confetti-piece{position:absolute;width:10px;height:14px;border-radius:3px;top:-20px;animation:confetti-fall var(--dur,1.2s) ease-in var(--delay,0s) forwards;}
+@keyframes confetti-fall{0%{transform:translateY(0) rotate(0) translateX(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg) translateX(var(--dx,0px));opacity:0}}
+
+/* RESULTADO */
+.result-circle{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;margin:10px auto 16px;animation:float 3s ease-in-out infinite;}
+.result-circle.low{background:linear-gradient(135deg,#BBF7D0,#4ADE80);box-shadow:0 10px 30px rgba(34,197,94,.3);}
+.result-circle.mid{background:linear-gradient(135deg,#FEF08A,#FACC15);box-shadow:0 10px 30px rgba(250,204,21,.3);}
+.result-circle.high{background:linear-gradient(135deg,#FECACA,#F87171);box-shadow:0 10px 30px rgba(239,68,68,.3);}
+.result-name{font-family:'Fredoka One',cursive;font-size:26px;text-align:center;margin-bottom:4px;}
+.result-pct{font-family:'Fredoka One',cursive;font-size:76px;text-align:center;line-height:1;}
+.result-pct.low{color:#22C55E;} .result-pct.mid{color:#FACC15;} .result-pct.high{color:#EF4444;}
+.result-sublabel{font-size:14px;color:var(--muted);text-align:center;margin-bottom:8px;}
+.gauge{width:100%;height:16px;background:#E0E7FF;border-radius:99px;overflow:hidden;margin-bottom:20px;}
+.gauge-fill{height:100%;border-radius:99px;transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+.gauge-fill.low{background:linear-gradient(90deg,#4ADE80,#22C55E);}
+.gauge-fill.mid{background:linear-gradient(90deg,#FACC15,#EAB308);}
+.gauge-fill.high{background:linear-gradient(90deg,#F87171,#EF4444);}
+.inds{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:16px;}
+.ind{background:white;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.ind-lbl{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.4px;}
+.ind-bar-wrap{background:#F3F4F6;border-radius:99px;height:8px;overflow:hidden;margin-bottom:4px;}
+.ind-bar{height:100%;border-radius:99px;}
+.ind-val{font-size:14px;font-weight:800;}
+.rec{background:white;border-radius:16px;padding:16px;width:100%;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px;}
+.rec-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.rec-icon{font-size:24px;}.rec-title{font-family:'Fredoka One',cursive;font-size:16px;}
+.rec-text{font-size:13px;color:var(--muted);line-height:1.6;}
+.disclaimer{background:#FFF3CD;border-radius:14px;padding:12px 14px;font-size:13px;color:#856404;line-height:1.5;margin-bottom:16px;border-left:4px solid #FFC107;width:100%;}
+
+/* WELCOME */
+.welcome-hero{width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:80px;margin:20px auto 18px;animation:float 3s ease-in-out infinite;}
+.welcome-hero.babies{background:linear-gradient(135deg,#FFB347,#FFD700);box-shadow:0 12px 40px rgba(255,179,71,.4);}
+.welcome-title{font-family:'Fredoka One',cursive;font-size:30px;text-align:center;line-height:1.15;margin-bottom:10px;}
+.welcome-desc{font-size:15px;text-align:center;color:var(--muted);line-height:1.6;max-width:320px;margin-bottom:24px;}
+
+.age-band{background:white;border-radius:18px;box-shadow:var(--shadow);padding:18px 16px;width:100%;margin-bottom:14px;}
+.ab-title{font-family:'Fredoka One',cursive;font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.ab-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<!-- Fondo animado -->
+<div class="bg-stars" id="bgStars"></div>
+
+<!-- Feedback overlay -->
+<div class="fb-overlay" id="fbOverlay">
+  <div class="fb-inner">
+    <div class="fb-emoji" id="fbEmoji"></div>
+    <div class="fb-msg" id="fbMsg"></div>
+  </div>
+</div>
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<!-- ===================== BIENVENIDA ===================== -->
+<div class="screen active" id="s-welcome">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div></div>
+  <div class="welcome-hero babies">🎨</div>
+  <h1 class="welcome-title">Detección Temprana<br>Lectoescritora</h1>
+  <p class="welcome-desc">Juegos divertidos adaptados a la edad de tu hijo/a para detectar posibles dificultades de lectura y escritura.</p>
+
+  <div class="age-band">
+    <div class="ab-title">🍼 Bebés (2-3 años)</div>
+    <div class="ab-desc">Animales, colores, formas y sonidos. Detecta señales tempranas en procesamiento visual y auditivo.</div>
+  </div>
+  <div class="age-band">
+    <div class="ab-title">🌟 Pre-escolar (4-6 años)</div>
+    <div class="ab-desc">Sílabas, patrones, imágenes y sonidos. Evalúa conciencia fonológica y atención sostenida.</div>
+  </div>
+  <div class="age-band">
+    <div class="ab-title">📚 Escolar (7-12 años)</div>
+    <div class="ab-desc">Letras espejo, palabras, escritura y trazado. Evaluación completa de dislexia y disgrafía.</div>
+  </div>
+
+  <div class="disclaimer">⚠️ Herramienta <strong>orientativa</strong>. No reemplaza diagnóstico profesional.</div>
+  <button class="btn btn-go" onclick="goTo('s-info')">Comenzar evaluación 🚀</button>
+</div>
+
+<!-- ===================== INFO NIÑO ===================== -->
+<div class="screen" id="s-info">
+  <div class="hdr">
+    <div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:8%"></div></div>
+    <span class="step-lbl">Inicio</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👶 ¿Quién va a jugar?</div>
+    <div class="fg"><label class="lbl">NOMBRE DEL NIÑO/A</label>
+      <input class="inp" id="childName" type="text" placeholder="Ej: Sofía" maxlength="25"/></div>
+    <div class="fg"><label class="lbl">EDAD</label>
+      <select class="sel" id="childAge" onchange="updateAgeGroup()">
+        <option value="">Seleccionar edad...</option>
+        <option value="2">2 años</option><option value="3">3 años</option>
+        <option value="4">4 años</option><option value="5">5 años</option><option value="6">6 años</option>
+        <option value="7">7 años</option><option value="8">8 años</option>
+        <option value="9">9 años</option><option value="10">10 años</option>
+        <option value="11">11 años</option><option value="12">12 años</option>
+      </select>
+    </div>
+    <div id="age-group-preview" style="margin-top:10px;display:none;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Preguntas rápidas</div>
+    <div class="fg"><label class="lbl">¿HA MOSTRADO DIFICULTADES PARA APRENDER?</label>
+      <select class="sel" id="prevProb">
+        <option value="0">No, ninguna</option><option value="1">Pequeñas dificultades</option>
+        <option value="2">Bastantes</option><option value="3">Muchas</option>
+      </select>
+    </div>
+    <div class="fg"><label class="lbl">HISTORIAL FAMILIAR DE DISLEXIA</label>
+      <select class="sel" id="familyHist">
+        <option value="0">No</option><option value="1">No sé</option><option value="2">Sí</option>
+      </select>
+    </div>
+  </div>
+  <button class="btn btn-go" onclick="startEval()">Empezar a jugar 🎮</button>
+</div>
+
+<!-- ===================== JUEGOS BEBÉ 2-3 años ===================== -->
+
+<!-- B1: Toca el Animal -->
+<div class="screen" id="s-b1">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:25%"></div></div>
+    <span class="step-lbl">Juego 1/4</span></div>
+  <div class="instr blue"><div class="instr-title">🐾 ¡Toca el animal!</div>
+    <div class="instr-sub" id="b1-instr">Toca el animal que te pido</div></div>
+  <div class="qnum" id="b1-qnum">Pregunta 1 de 5</div>
+  <div style="background:white;border-radius:20px;box-shadow:var(--shadow);padding:20px;text-align:center;width:100%;margin-bottom:16px;">
+    <div style="font-size:16px;color:var(--muted);margin-bottom:4px;">¿Dónde está...?</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:38px;color:var(--b1);" id="b1-target"></div>
+  </div>
+  <div class="animals-grid" id="b1-options"></div>
+</div>
+
+<!-- B2: ¿Qué color es? -->
+<div class="screen" id="s-b2">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:42%"></div></div>
+    <span class="step-lbl">Juego 2/4</span></div>
+  <div class="instr green"><div class="instr-title">🎨 ¡Toca este color!</div>
+    <div class="instr-sub">Toca el círculo del mismo color</div></div>
+  <div class="qnum" id="b2-qnum">Pregunta 1 de 5</div>
+  <div style="text-align:center;margin-bottom:6px;font-family:'Fredoka One',cursive;font-size:18px;color:var(--muted);">¿Qué color es este?</div>
+  <div class="color-target" id="b2-target"></div>
+  <div class="colors-row" id="b2-options"></div>
+</div>
+
+<!-- B3: ¿Qué forma es? -->
+<div class="screen" id="s-b3">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:60%"></div></div>
+    <span class="step-lbl">Juego 3/4</span></div>
+  <div class="instr pink"><div class="instr-title">🔷 ¡Encuentra la forma!</div>
+    <div class="instr-sub">Toca la figura igual a la de arriba</div></div>
+  <div class="qnum" id="b3-qnum">Pregunta 1 de 4</div>
+  <div style="background:white;border-radius:20px;box-shadow:var(--shadow);padding:20px;text-align:center;width:100%;margin-bottom:14px;">
+    <div id="b3-target-shape"></div>
+    <div style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--muted);margin-top:8px;" id="b3-target-name"></div>
+  </div>
+  <div class="shapes-grid" id="b3-options"></div>
+</div>
+
+<!-- B4: Tamaños -->
+<div class="screen" id="s-b4">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:78%"></div></div>
+    <span class="step-lbl">Juego 4/4</span></div>
+  <div class="instr blue"><div class="instr-title">📏 ¡Toca el más grande!</div>
+    <div class="instr-sub">Toca el objeto que sea más GRANDE</div></div>
+  <div class="qnum" id="b4-qnum">Pregunta 1 de 4</div>
+  <div style="display:flex;gap:16px;justify-content:center;align-items:flex-end;background:white;border-radius:20px;box-shadow:var(--shadow);padding:28px;width:100%;margin-bottom:16px;" id="b4-display"></div>
+  <div id="b4-options" style="display:flex;flex-direction:column;gap:10px;width:100%;"></div>
+</div>
+
+<!-- ===================== JUEGOS PREESCOLAR 4-6 años ===================== -->
+
+<!-- P1: Sílaba inicial -->
+<div class="screen" id="s-p1">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:22%"></div></div>
+    <span class="step-lbl">Juego 1/5</span></div>
+  <div class="instr blue"><div class="instr-title">🔊 ¿Con qué empieza?</div>
+    <div class="instr-sub">Toca la sílaba con la que empieza este nombre</div></div>
+  <div class="qnum" id="p1-qnum">Pregunta 1 de 4</div>
+  <div class="img2syl-card">
+    <span class="img2syl-emoji" id="p1-emoji"></span>
+    <div class="img2syl-name" id="p1-name"></div>
+    <div class="img2syl-question">¿Con qué sílaba empieza?</div>
+  </div>
+  <div class="syl-options" id="p1-options"></div>
+</div>
+
+<!-- P2: Completa la sílaba -->
+<div class="screen" id="s-p2">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:38%"></div></div>
+    <span class="step-lbl">Juego 2/5</span></div>
+  <div class="instr green"><div class="instr-title">🧩 Completa la palabra</div>
+    <div class="instr-sub">¿Qué sílaba falta para completar la palabra?</div></div>
+  <div class="qnum" id="p2-qnum">Pregunta 1 de 4</div>
+  <div class="syllable-display">
+    <div class="syl-big" id="p2-word"></div>
+    <div class="syl-hint" id="p2-hint"></div>
+  </div>
+  <div class="syl-options" id="p2-options"></div>
+</div>
+
+<!-- P3: Patrones -->
+<div class="screen" id="s-p3">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:54%"></div></div>
+    <span class="step-lbl">Juego 3/5</span></div>
+  <div class="instr pink"><div class="instr-title">🔁 ¿Qué sigue?</div>
+    <div class="instr-sub">Mira el patrón y elige qué viene después</div></div>
+  <div class="qnum" id="p3-qnum">Pregunta 1 de 4</div>
+  <div class="pattern-row" id="p3-pattern"></div>
+  <div class="pattern-opts" id="p3-options"></div>
+</div>
+
+<!-- P4: Sonidos iguales -->
+<div class="screen" id="s-p4">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:70%"></div></div>
+    <span class="step-lbl">Juego 4/5</span></div>
+  <div class="instr blue"><div class="instr-title">👂 ¿Suena igual?</div>
+    <div class="instr-sub">¿Cuál de estos empieza igual que el de arriba?</div></div>
+  <div class="qnum" id="p4-qnum">Pregunta 1 de 4</div>
+  <div class="sound-card">
+    <span class="sound-emoji" id="p4-emoji"></span>
+    <div class="sound-question" id="p4-name">¿Cuál empieza igual?</div>
+  </div>
+  <div class="sound-options" id="p4-options"></div>
+</div>
+
+<!-- P5: Memoria visual -->
+<div class="screen" id="s-p5">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:86%"></div></div>
+    <span class="step-lbl">Juego 5/5</span></div>
+  <div class="instr green"><div class="instr-title">🧠 ¡Memoria!</div>
+    <div class="instr-sub" id="p5-instr">Recuerda los emojis que viste</div></div>
+  <div class="qnum" id="p5-qnum">Ronda 1 de 3</div>
+  <div id="p5-show-area" style="background:white;border-radius:20px;box-shadow:var(--shadow);padding:24px;text-align:center;width:100%;margin-bottom:14px;min-height:100px;display:flex;align-items:center;justify-content:center;gap:16px;"></div>
+  <div id="p5-options" style="display:none;"></div>
+  <button class="btn btn-next" id="p5-btn" onclick="p5Action()" style="display:none;">¡Lo vi! 👀</button>
+</div>
+
+<!-- ===================== JUEGOS ESCOLAR 7-12 años ===================== -->
+
+<!-- E1: Letras espejo -->
+<div class="screen" id="s-e1">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:18%"></div></div>
+    <span class="step-lbl">Juego 1/5</span></div>
+  <div class="instr blue"><div class="instr-title">🔤 Encuentra la letra igual</div>
+    <div class="instr-sub">Toca la letra que sea idéntica a la de arriba</div></div>
+  <div class="qnum" id="e1-qnum">Pregunta 1 de 5</div>
+  <div style="background:white;border-radius:20px;box-shadow:var(--shadow);padding:24px;text-align:center;width:100%;margin-bottom:14px;">
+    <div style="font-family:'Fredoka One',cursive;font-size:72px;color:var(--b1);" id="e1-target"></div>
+  </div>
+  <div class="letters-grid" id="e1-options"></div>
+</div>
+
+<!-- E2: Palabras -->
+<div class="screen" id="s-e2">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:34%"></div></div>
+    <span class="step-lbl">Juego 2/5</span></div>
+  <div class="instr green"><div class="instr-title">📖 Palabra igual</div>
+    <div class="instr-sub">Toca la palabra exactamente igual a la de arriba</div></div>
+  <div class="qnum" id="e2-qnum">Pregunta 1 de 4</div>
+  <div class="word-show"><div class="word-big" id="e2-target"></div></div>
+  <div class="word-opts" id="e2-options"></div>
+</div>
+
+<!-- E3: Secuencias con timer -->
+<div class="screen" id="s-e3">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:50%"></div></div>
+    <span class="step-lbl">Juego 3/5</span></div>
+  <div class="instr pink"><div class="instr-title">⚡ Forma la palabra</div>
+    <div class="instr-sub">¿Cuál de estas sílabas forma una palabra real?</div></div>
+  <div class="qnum" id="e3-qnum">Pregunta 1 de 4</div>
+  <div class="cdown" id="e3-cdown">8</div>
+  <div style="background:white;border-radius:18px;box-shadow:var(--shadow);padding:20px;text-align:center;width:100%;margin-bottom:14px;">
+    <div style="font-size:15px;color:var(--muted);margin-bottom:8px;" id="e3-prompt"></div>
+  </div>
+  <div class="syl-options" id="e3-options"></div>
+</div>
+
+<!-- E4: Escritura -->
+<div class="screen" id="s-e4">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:68%"></div></div>
+    <span class="step-lbl">Juego 4/5</span></div>
+  <div class="instr blue"><div class="instr-title">✏️ Copia la palabra</div>
+    <div class="instr-sub">Escribe exactamente lo que ves</div></div>
+  <div class="qnum" id="e4-qnum">Pregunta 1 de 3</div>
+  <div class="cdown" id="e4-cdown">15</div>
+  <div class="write-area">
+    <div class="write-prompt" id="e4-prompt"></div>
+    <div class="write-word" id="e4-word"></div>
+    <textarea class="write-inp" id="e4-inp" placeholder="Escribe aquí..." autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+  </div>
+  <button class="btn btn-next" onclick="e4Next()">Siguiente ▶</button>
+</div>
+
+<!-- E5: Dibujo letras -->
+<div class="screen" id="s-e5">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:84%"></div></div>
+    <span class="step-lbl">Juego 5/5</span></div>
+  <div class="instr green"><div class="instr-title">🖊️ Dibuja la letra</div>
+    <div class="instr-sub" id="e5-instr">Traza la letra con tu dedo</div></div>
+  <div class="qnum" id="e5-qnum">Letra 1 de 3</div>
+  <div style="text-align:center;font-family:'Fredoka One',cursive;font-size:90px;color:var(--b1);margin:8px 0;" id="e5-target"></div>
+  <canvas class="draw-canvas" id="drawCanvas" height="170"></canvas>
+  <div class="draw-ctrl">
+    <div class="dcol active" style="background:#1A1A2E" onclick="setDC(this,'#1A1A2E')"></div>
+    <div class="dcol" style="background:#667EEA" onclick="setDC(this,'#667EEA')"></div>
+    <div class="dcol" style="background:#FF6B6B" onclick="setDC(this,'#FF6B6B')"></div>
+    <div class="dcol" style="background:#43E97B" onclick="setDC(this,'#43E97B')"></div>
+    <button class="dclr" onclick="clearDraw()">🗑 Borrar</button>
+  </div>
+  <button class="btn btn-next" onclick="e5Next()">Siguiente ▶</button>
+</div>
+
+<!-- ===================== RESULTADO ===================== -->
+<div class="screen" id="s-result">
+  <div class="hdr"><div class="logo">🧩 LectoTest</div></div>
+  <div class="result-circle" id="r-circle"></div>
+  <div class="result-name" id="r-name"></div>
+  <div style="font-size:13px;color:var(--muted);text-align:center;margin:6px 0 2px;">Probabilidad de trastorno lectoescritor</div>
+  <div class="result-pct" id="r-pct"></div>
+  <div class="result-sublabel" id="r-sublabel"></div>
+  <div class="gauge"><div class="gauge-fill" id="r-gauge" style="width:0%"></div></div>
+  <div class="inds" id="r-inds"></div>
+  <div id="r-recs"></div>
+  <div class="disclaimer">⚠️ Resultado <strong>orientativo</strong>. Para diagnóstico definitivo, consulta con un psicopedagogo o neuropsicólogo infantil.</div>
+  <button class="btn btn-go2" onclick="restart()" style="margin-top:8px">🔄 Nueva evaluación</button>
+</div>
+
+<script>
+// ===================== ESTADO =====================
+const S = {
+  name:'', age:0, prevProb:0, familyHist:0,
+  group:'', // 'baby' | 'pre' | 'school'
+  sc:{ visual:0, auditory:0, sequence:0, writing:0, memory:0 },
+  rt:[], errors:0
+};
+
+// ===================== NAVEGACIÓN =====================
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function updateAgeGroup(){
+  const age = parseInt(document.getElementById('childAge').value)||0;
+  const el = document.getElementById('age-group-preview');
+  if(!age){el.style.display='none';return;}
+  let txt='';
+  if(age<=3) txt='🍼 <strong>Grupo: Bebés (2-3 años)</strong> — Animales, colores, formas y tamaños';
+  else if(age<=6) txt='🌟 <strong>Grupo: Pre-escolar (4-6 años)</strong> — Sílabas, patrones y memoria visual';
+  else txt='📚 <strong>Grupo: Escolar (7-12 años)</strong> — Letras, palabras, escritura y trazado';
+  el.style.display='block';
+  el.innerHTML=`<div style="background:#EEF2FF;border-radius:12px;padding:10px 14px;font-size:14px;color:var(--b1);">${txt}</div>`;
+}
+
+function startEval(){
+  S.name = document.getElementById('childName').value||'el niño/a';
+  S.age = parseInt(document.getElementById('childAge').value)||5;
+  S.prevProb = parseInt(document.getElementById('prevProb').value)||0;
+  S.familyHist = parseInt(document.getElementById('familyHist').value)||0;
+  S.sc = {visual:0,auditory:0,sequence:0,writing:0,memory:0};
+  S.errors = 0; S.rt = [];
+  if(S.age<=3){ S.group='baby'; initB1(); goTo('s-b1'); }
+  else if(S.age<=6){ S.group='pre'; initP1(); goTo('s-p1'); }
+  else { S.group='school'; initE1(); goTo('s-e1'); }
+}
+
+// ===================== FEEDBACK =====================
+function showFB(ok, msg=''){
+  const ov=document.getElementById('fbOverlay');
+  const em=document.getElementById('fbEmoji');
+  const ms=document.getElementById('fbMsg');
+  const goods=['⭐','🎉','✅','🌟','👏','🥳'];
+  const bads=['😬','🔴','❌','🤔'];
+  em.textContent = ok ? goods[Math.floor(Math.random()*goods.length)] : bads[Math.floor(Math.random()*bads.length)];
+  ms.textContent = ok ? (msg||'¡Muy bien!') : (msg||'¡Casi!');
+  ov.classList.add('show');
+  if(ok) launchConfetti();
+  setTimeout(()=>ov.classList.remove('show'),900);
+}
+
+function launchConfetti(){
+  const wrap=document.getElementById('confettiWrap');
+  wrap.innerHTML='';
+  const colors=['#FF6B6B','#FFB347','#43E97B','#667EEA','#F9F047','#FF8E53'];
+  for(let i=0;i<30;i++){
+    const d=document.createElement('div');
+    d.className='confetti-piece';
+    d.style.cssText=`left:${Math.random()*100}%;background:${colors[i%colors.length]};--dur:${.8+Math.random()*.8}s;--delay:${Math.random()*.4}s;--dx:${(Math.random()-0.5)*120}px;transform:rotate(${Math.random()*360}deg)`;
+    wrap.appendChild(d);
+  }
+  setTimeout(()=>wrap.innerHTML='',2000);
+}
+
+// ===================== FONDO ESTRELLAS =====================
+(()=>{
+  const wrap=document.getElementById('bgStars');
+  const colors=['#667EEA','#FF6B6B','#43E97B','#F9F047','#FF8E53'];
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div');
+    d.className='star';
+    const s=4+Math.random()*8;
+    d.style.cssText=`width:${s}px;height:${s}px;background:${colors[i%colors.length]};left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*3}s;--delay:${Math.random()*3}s`;
+    wrap.appendChild(d);
+  }
+})();
+
+// ================== DATOS ==================
+
+// BEBÉ: Animales
+const animalsData = [
+  {name:'Perro',   emoji:'🐶', wrong:['🐱','🐸','🐰']},
+  {name:'Gato',    emoji:'🐱', wrong:['🐶','🐭','🐹']},
+  {name:'Vaca',    emoji:'🐮', wrong:['🐷','🐔','🐸']},
+  {name:'Pato',    emoji:'🦆', wrong:['🐓','🐦','🦅']},
+  {name:'León',    emoji:'🦁', wrong:['🐯','🐻','🐼']},
+];
+// Colores
+const colorsData = [
+  {name:'Rojo',     hex:'#EF4444', wrong:['#3B82F6','#22C55E','#FACC15']},
+  {name:'Azul',     hex:'#3B82F6', wrong:['#EF4444','#A855F7','#F97316']},
+  {name:'Verde',    hex:'#22C55E', wrong:['#EF4444','#3B82F6','#FACC15']},
+  {name:'Amarillo', hex:'#FACC15', wrong:['#EF4444','#3B82F6','#A855F7']},
+  {name:'Morado',   hex:'#A855F7', wrong:['#EF4444','#22C55E','#F97316']},
+];
+// Formas SVGs
+const shapesData = [
+  {name:'Círculo',   key:'circle',   svg:'<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" fill="var(--b1)"/></svg>'},
+  {name:'Cuadrado',  key:'square',   svg:'<svg viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" fill="var(--p1)"/></svg>'},
+  {name:'Triángulo', key:'triangle', svg:'<svg viewBox="0 0 80 80"><polygon points="40,8 72,72 8,72" fill="var(--s1)"/></svg>'},
+  {name:'Estrella',  key:'star',     svg:'<svg viewBox="0 0 80 80"><polygon points="40,8 49,30 72,30 54,48 62,72 40,58 18,72 26,48 8,30 31,30" fill="#FACC15"/></svg>'},
+];
+// Tamaños
+const sizesData = [
+  {emojis:['🐘','🐭'], big:'Elefante 🐘', small:'Ratón 🐭'},
+  {emojis:['🌳','🌱'], big:'Árbol 🌳', small:'Planta 🌱'},
+  {emojis:['🚌','🚗'], big:'Bus 🚌', small:'Carro 🚗'},
+  {emojis:['🏠','🏡'], big:'Casa grande 🏠', small:'Casita 🏡'},
+];
+
+// PREESCOLAR
+const p1Data = [
+  {emoji:'🐱', name:'GATO', correct:'GA', options:['GA','SO','PE','MA']},
+  {emoji:'🐟', name:'PECES', correct:'PE', options:['MA','PE','SO','GA']},
+  {emoji:'🌸', name:'FLOR', correct:'FLO', options:['CA','FLO','MA','SO']},
+  {emoji:'🍎', name:'MANZANA', correct:'MAN', options:['MAN','SO','PI','CA']},
+];
+const p2Data = [
+  {word:'CA__', hint:'El animal que ladra', correct:'LLO', options:['LLO','MA','TÉ','SO'], full:'CALLO... 🤔 es CABALLO'},
+  {word:'PA__', hint:'Vuela y tiene plumas', correct:'TO', options:['TO','CA','SO','MÁ'], full:'PATO'},
+  {word:'SO__', hint:'Lo que te pones en los pies', correct:'L', options:['L','MA','CA','PE'], full:'SOL'},
+  {word:'LU__', hint:'Sirve para ver de noche', correct:'NA', options:['NA','CA','MA','SO'], full:'LUNA'},
+];
+const p3Data = [
+  {pattern:['🔴','🔵','🔴','🔵','?'], correct:'🔴', options:['🔴','🟢','🟡','🟣']},
+  {pattern:['⭐','⭐','🌙','⭐','⭐','?'], correct:'🌙', options:['⭐','🌙','☀️','🌟']},
+  {pattern:['🐱','🐶','🐱','🐶','?'], correct:'🐱', options:['🐶','🐱','🐰','🐸']},
+  {pattern:['1️⃣','2️⃣','3️⃣','1️⃣','2️⃣','?'], correct:'3️⃣', options:['1️⃣','2️⃣','3️⃣','4️⃣']},
+];
+const p4Data = [
+  {emoji:'🐱', name:'GATO', correct:'🐟', correctName:'PEZ', options:[{e:'🐟',n:'PEZ'},{e:'🌸',n:'FLOR'},{e:'🏠',n:'CASA'},{e:'🎈',n:'GLOBO'}], startSyl:'G'},
+  {emoji:'🍎', name:'MANZANA', correct:'🌙', correctName:'LUNA', options:[{e:'🌙',n:'LUNA'},{e:'🐶',n:'PERRO'},{e:'🚗',n:'CARRO'},{e:'⭐',n:'ESTRELLA'}], startSyl:'M'},
+  {emoji:'🐟', name:'PATO', correct:'🍕', correctName:'PIZZA', options:[{e:'🍕',n:'PIZZA'},{e:'🌸',n:'FLOR'},{e:'🎈',n:'GLOBO'},{e:'🏠',n:'CASA'}], startSyl:'P'},
+  {emoji:'🏠', name:'HOJA', correct:'🍔', correctName:'HAMBURGUESA', options:[{e:'🍔',n:'HAMBURGUESA'},{e:'🐱',n:'GATO'},{e:'🚀',n:'COHETE'},{e:'⭐',n:'ESTRELLA'}], startSyl:'H'},
+];
+const p5Data = [
+  {show:['🐱','🐶'], ask:'¿Cuáles viste?', options:[['🐱','🐶'],['🐸','🐰'],['🦊','🐯'],['🐶','🐸']], correct:0},
+  {show:['⭐','🌙','☀️'], ask:'¿En qué orden?', options:[['⭐','🌙','☀️'],['🌙','⭐','☀️'],['☀️','⭐','🌙'],['🌙','☀️','⭐']], correct:0},
+  {show:['🍎','🍌','🍇'], ask:'¿Cuáles eran?', options:[['🍎','🍌','🍇'],['🍊','🍋','🍇'],['🍎','🍊','🍌'],['🍇','🍋','🍎']], correct:0},
+];
+
+// ESCOLAR
+const e1Data = [
+  {target:'b', options:['d','b','p','q','b'], correct:'b'},
+  {target:'p', options:['b','q','d','p','n'], correct:'p'},
+  {target:'d', options:['b','d','p','q','g'], correct:'d'},
+  {target:'n', options:['u','m','n','ñ','h'], correct:'n'},
+  {target:'q', options:['b','p','d','q','g'], correct:'q'},
+];
+const e2Data = [
+  {target:'bala', options:['dala','bala','qala','pala'], correct:'bala'},
+  {target:'pato', options:['pato','dato','bato','pado'], correct:'pato'},
+  {target:'pelo', options:['belo','pelo','pleo','deco'], correct:'pelo'},
+  {target:'nido', options:['mido','nibo','nido','ñido'], correct:'nido'},
+];
+const e3Data = [
+  {prompt:'¿Cuál forma una palabra real?', options:['pe-sa','sa-pe','se-pa','as-pe'], correct:'pe-sa'},
+  {prompt:'¿Cuál forma una palabra real?', options:['ca-ma','ma-ca','ac-ma','mc-aa'], correct:'ca-ma'},
+  {prompt:'¿Cuál forma una palabra real?', options:['so-da','da-so','os-da','do-sa'], correct:'so-da'},
+  {prompt:'¿Cuál forma una palabra real?', options:['lu-pa','pu-la','ul-pa','pa-ul'], correct:'lu-pa'},
+];
+const e4Data = [
+  {prompt:'Copia esta palabra:', word:'CABALLO'},
+  {prompt:'Copia esta frase:', word:'EL PATO NADA'},
+  {prompt:'Copia las sílabas:', word:'ma - me - mi - mo'},
+];
+const e5Letters = ['b','d','p'];
+
+// ==================== JUEGOS BEBÉ ====================
+
+// B1: Animales
+let b1i=0, b1t=0;
+function initB1(){ b1i=0; renderB1(); }
+function renderB1(){
+  const q=animalsData[b1i];
+  document.getElementById('b1-qnum').textContent=`Pregunta ${b1i+1} de ${animalsData.length}`;
+  document.getElementById('b1-target').textContent=q.name;
+  const opts=[{name:q.name,emoji:q.emoji},...q.wrong.slice(0,3).map(e=>({name:'',emoji:e}))].sort(()=>Math.random()-.5);
+  document.getElementById('b1-options').innerHTML=opts.map(o=>
+    `<div class="animal-btn" onclick="ansB1(this,'${o.name}','${q.name}')">
+      <span class="anim-emoji">${o.emoji}</span>
+      <span class="anim-name">${o.name}</span>
+    </div>`).join('');
+  b1t=Date.now();
+}
+function ansB1(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-b1t);
+  if(!ok){S.sc.visual+=20;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#b1-options .animal-btn').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok, ok?'¡Eso es!':'Era el '+correct);
+  setTimeout(()=>{ b1i++; if(b1i<animalsData.length) renderB1(); else{initB2();goTo('s-b2');} },1100);
+}
+
+// B2: Colores
+let b2i=0, b2t=0;
+function initB2(){ b2i=0; renderB2(); }
+function renderB2(){
+  const q=colorsData[b2i];
+  document.getElementById('b2-qnum').textContent=`Pregunta ${b2i+1} de ${colorsData.length}`;
+  document.getElementById('b2-target').style.background=q.hex;
+  const opts=[q.hex,...q.wrong.slice(0,3)].sort(()=>Math.random()-.5);
+  document.getElementById('b2-options').innerHTML=opts.map(h=>
+    `<div class="color-choice" style="background:${h}" onclick="ansB2(this,'${h}','${q.hex}')"></div>`
+  ).join('');
+  b2t=Date.now();
+}
+function ansB2(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-b2t);
+  if(!ok){S.sc.visual+=20;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#b2-options .color-choice').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ b2i++; if(b2i<colorsData.length) renderB2(); else{initB3();goTo('s-b3');} },1100);
+}
+
+// B3: Formas
+let b3i=0, b3t=0;
+function initB3(){ b3i=0; renderB3(); }
+function renderB3(){
+  const target=shapesData[b3i%shapesData.length];
+  document.getElementById('b3-qnum').textContent=`Pregunta ${b3i+1} de 4`;
+  document.getElementById('b3-target-shape').innerHTML=target.svg.replace('var(--b1)','#667EEA').replace('var(--p1)','#FF6B6B').replace('var(--s1)','#43E97B');
+  document.getElementById('b3-target-name').textContent=target.name;
+  const opts=[...shapesData].sort(()=>Math.random()-.5).slice(0,4);
+  if(!opts.find(o=>o.key===target.key)) opts[0]=target;
+  document.getElementById('b3-options').innerHTML=opts.map(s=>
+    `<div class="shape-btn" onclick="ansB3(this,'${s.key}','${target.key}')">
+      ${s.svg}
+      <div class="sh-name">${s.name}</div>
+    </div>`).join('');
+  b3t=Date.now();
+}
+function ansB3(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-b3t);
+  if(!ok){S.sc.visual+=25;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#b3-options .shape-btn').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ b3i++; if(b3i<4) renderB3(); else{initB4();goTo('s-b4');} },1100);
+}
+
+// B4: Tamaños
+let b4i=0, b4t=0;
+function initB4(){ b4i=0; renderB4(); }
+function renderB4(){
+  const q=sizesData[b4i];
+  document.getElementById('b4-qnum').textContent=`Pregunta ${b4i+1} de ${sizesData.length}`;
+  const [e1,e2]=q.emojis;
+  document.getElementById('b4-display').innerHTML=
+    `<div style="font-size:72px;text-align:center;">${e1}</div>
+     <div style="font-size:36px;text-align:center;">${e2}</div>`;
+  const opts=[q.big,q.small].sort(()=>Math.random()-.5);
+  document.getElementById('b4-options').innerHTML=opts.map(o=>
+    `<button class="btn ${o===q.big?'btn-go':'btn-go2'}" onclick="ansB4(this,'${o}','${q.big}')" style="margin:0">${o}</button>`
+  ).join('');
+  b4t=Date.now();
+}
+function ansB4(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-b4t);
+  if(!ok){S.sc.sequence+=25;S.errors++;}
+  showFB(ok);
+  setTimeout(()=>{ b4i++; if(b4i<sizesData.length) renderB4(); else computeResult(); },1000);
+}
+
+// ==================== JUEGOS PREESCOLAR ====================
+
+// P1: Sílaba inicial
+let p1i=0, p1t=0;
+function initP1(){ p1i=0; renderP1(); }
+function renderP1(){
+  const q=p1Data[p1i];
+  document.getElementById('p1-qnum').textContent=`Pregunta ${p1i+1} de ${p1Data.length}`;
+  document.getElementById('p1-emoji').textContent=q.emoji;
+  document.getElementById('p1-name').textContent=q.name;
+  const opts=[...q.options].sort(()=>Math.random()-.5);
+  document.getElementById('p1-options').innerHTML=opts.map(o=>
+    `<div class="syl-btn" onclick="ansP1(this,'${o}','${q.correct}')">${o}</div>`).join('');
+  p1t=Date.now();
+}
+function ansP1(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-p1t);
+  if(!ok){S.sc.auditory+=25;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#p1-options .syl-btn').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ p1i++; if(p1i<p1Data.length) renderP1(); else{initP2();goTo('s-p2');} },1000);
+}
+
+// P2: Completa sílaba
+let p2i=0, p2t=0;
+function initP2(){ p2i=0; renderP2(); }
+function renderP2(){
+  const q=p2Data[p2i];
+  document.getElementById('p2-qnum').textContent=`Pregunta ${p2i+1} de ${p2Data.length}`;
+  document.getElementById('p2-word').textContent=q.word;
+  document.getElementById('p2-hint').textContent=q.hint;
+  const opts=[...q.options].sort(()=>Math.random()-.5);
+  document.getElementById('p2-options').innerHTML=opts.map(o=>
+    `<div class="syl-btn" onclick="ansP2(this,'${o}','${q.correct}')">${o}</div>`).join('');
+  p2t=Date.now();
+}
+function ansP2(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-p2t);
+  if(!ok){S.sc.visual+=25;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#p2-options .syl-btn').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ p2i++; if(p2i<p2Data.length) renderP2(); else{initP3();goTo('s-p3');} },1000);
+}
+
+// P3: Patrones
+let p3i=0, p3t=0;
+function initP3(){ p3i=0; renderP3(); }
+function renderP3(){
+  const q=p3Data[p3i];
+  document.getElementById('p3-qnum').textContent=`Pregunta ${p3i+1} de ${p3Data.length}`;
+  document.getElementById('p3-pattern').innerHTML=q.pattern.map(p=>
+    `<div class="pat-item${p==='?'?' blank':''}" style="${p==='?'?'':'background:#EEF2FF;'}">${p==='?'?'?':p}</div>`
+  ).join('');
+  const opts=[...q.options].sort(()=>Math.random()-.5);
+  document.getElementById('p3-options').innerHTML=opts.map(o=>
+    `<div class="pat-opt" onclick="ansP3(this,'${o}','${q.correct}')">${o}</div>`).join('');
+  p3t=Date.now();
+}
+function ansP3(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-p3t);
+  if(!ok){S.sc.sequence+=25;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#p3-options .pat-opt').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ p3i++; if(p3i<p3Data.length) renderP3(); else{initP4();goTo('s-p4');} },1000);
+}
+
+// P4: Sonidos
+let p4i=0, p4t=0;
+function initP4(){ p4i=0; renderP4(); }
+function renderP4(){
+  const q=p4Data[p4i];
+  document.getElementById('p4-qnum').textContent=`Pregunta ${p4i+1} de ${p4Data.length}`;
+  document.getElementById('p4-emoji').textContent=q.emoji;
+  document.getElementById('p4-name').textContent=`"${q.name}" — ¿Cuál empieza con la misma letra?`;
+  const opts=[...q.options].sort(()=>Math.random()-.5);
+  document.getElementById('p4-options').innerHTML=opts.map(o=>
+    `<div class="sound-opt" onclick="ansP4(this,'${o.e}','${q.correct}')">
+      <div class="so-emoji">${o.e}</div>
+      <div class="so-label">${o.n}</div>
+    </div>`).join('');
+  p4t=Date.now();
+}
+function ansP4(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-p4t);
+  if(!ok){S.sc.auditory+=25;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#p4-options .sound-opt').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ p4i++; if(p4i<p4Data.length) renderP4(); else{initP5();goTo('s-p5');} },1000);
+}
+
+// P5: Memoria
+let p5i=0, p5phase=0; // phase 0=mostrar, 1=preguntar
+function initP5(){ p5i=0; p5phase=0; renderP5(); }
+function renderP5(){
+  const q=p5Data[p5i];
+  document.getElementById('p5-qnum').textContent=`Ronda ${p5i+1} de ${p5Data.length}`;
+  const showArea=document.getElementById('p5-show-area');
+  const optArea=document.getElementById('p5-options');
+  const btn=document.getElementById('p5-btn');
+  if(p5phase===0){
+    // Mostrar emojis
+    document.getElementById('p5-instr').textContent='¡Recuerda estos emojis!';
+    showArea.innerHTML=q.show.map(e=>`<span style="font-size:56px">${e}</span>`).join('');
+    optArea.style.display='none';
+    btn.style.display='block';
+    btn.textContent='¡Ya los vi! 👀';
+  } else {
+    document.getElementById('p5-instr').textContent=q.ask;
+    showArea.innerHTML='<span style="font-size:40px;color:var(--muted)">🤔 ¿Cuáles eran?</span>';
+    optArea.style.display='grid';
+    optArea.style.gridTemplateColumns='1fr 1fr';
+    optArea.style.gap='10px';
+    optArea.style.width='100%';
+    optArea.style.marginBottom='12px';
+    optArea.innerHTML=q.options.map((opt,i)=>
+      `<div onclick="ansP5(this,${i},${q.correct})" style="background:white;border:3px solid #E0E7FF;border-radius:14px;padding:12px;cursor:pointer;text-align:center;font-size:24px;transition:all .2s;">${opt.join(' ')}</div>`
+    ).join('');
+    btn.style.display='none';
+  }
+}
+function p5Action(){
+  p5phase=1; renderP5();
+}
+function ansP5(el,chosen,correct){
+  const ok=chosen===correct;
+  if(!ok){S.sc.memory+=33;S.errors++;}
+  el.style.borderColor=ok?'var(--s1)':'var(--p1)';
+  el.style.background=ok?'#F0FFF8':'#FFF5F5';
+  document.querySelectorAll('#p5-options div').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ p5i++; p5phase=0; if(p5i<p5Data.length) renderP5(); else computeResult(); },1100);
+}
+
+// ==================== JUEGOS ESCOLAR ====================
+
+// E1: Letras espejo
+let e1i=0, e1t=0;
+function initE1(){ e1i=0; renderE1(); }
+function renderE1(){
+  const q=e1Data[e1i];
+  document.getElementById('e1-qnum').textContent=`Pregunta ${e1i+1} de ${e1Data.length}`;
+  document.getElementById('e1-target').textContent=q.target;
+  const opts=[...q.options].sort(()=>Math.random()-.5);
+  document.getElementById('e1-options').innerHTML=opts.map(l=>
+    `<div class="letter-card" onclick="ansE1(this,'${l}','${q.correct}')">
+      <div class="lc-big">${l}</div>
+    </div>`).join('');
+  e1t=Date.now();
+}
+function ansE1(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-e1t);
+  if(!ok){S.sc.visual+=20;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#e1-options .letter-card').forEach(b=>b.classList.add('disabled'));
+  showFB(ok);
+  setTimeout(()=>{ e1i++; if(e1i<e1Data.length) renderE1(); else{initE2();goTo('s-e2');} },900);
+}
+
+// E2: Palabras
+let e2i=0, e2t=0;
+function initE2(){ e2i=0; renderE2(); }
+function renderE2(){
+  const q=e2Data[e2i];
+  document.getElementById('e2-qnum').textContent=`Pregunta ${e2i+1} de ${e2Data.length}`;
+  document.getElementById('e2-target').textContent=q.target;
+  const opts=[...q.options].sort(()=>Math.random()-.5);
+  document.getElementById('e2-options').innerHTML=opts.map(w=>
+    `<div class="word-opt" onclick="ansE2(this,'${w}','${q.correct}')">${w}</div>`).join('');
+  e2t=Date.now();
+}
+function ansE2(el,chosen,correct){
+  const ok=chosen===correct;
+  S.rt.push(Date.now()-e2t);
+  if(!ok){S.sc.visual+=25;S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#e2-options .word-opt').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ e2i++; if(e2i<e2Data.length) renderE2(); else{initE3();goTo('s-e3');} },1000);
+}
+
+// E3: Secuencias + timer
+let e3i=0, e3timer=null, e3tl=8, e3ans=false;
+function initE3(){ e3i=0; renderE3(); }
+function renderE3(){
+  e3ans=false; clearInterval(e3timer); e3tl=8;
+  const q=e3Data[e3i];
+  document.getElementById('e3-qnum').textContent=`Pregunta ${e3i+1} de ${e3Data.length}`;
+  document.getElementById('e3-prompt').textContent=q.prompt;
+  const opts=[...q.options].sort(()=>Math.random()-.5);
+  document.getElementById('e3-options').innerHTML=opts.map(o=>
+    `<div class="syl-btn" onclick="ansE3(this,'${o}','${q.correct}')">${o}</div>`).join('');
+  updE3T();
+  e3timer=setInterval(()=>{ e3tl--; updE3T(); if(e3tl<=0){clearInterval(e3timer);timeoutE3();} },1000);
+}
+function updE3T(){
+  const el=document.getElementById('e3-cdown');
+  el.textContent=e3tl;
+  el.className='cdown'+(e3tl<=3?' urg':'');
+}
+function ansE3(el,chosen,correct){
+  if(e3ans)return; e3ans=true; clearInterval(e3timer);
+  const ok=chosen===correct;
+  if(!ok||e3tl<2){S.sc.sequence+=25;if(!ok)S.errors++;}
+  el.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('#e3-options .syl-btn').forEach(b=>b.style.pointerEvents='none');
+  showFB(ok);
+  setTimeout(()=>{ e3i++; if(e3i<e3Data.length) renderE3(); else{initE4();goTo('s-e4');} },1000);
+}
+function timeoutE3(){
+  if(e3ans)return; e3ans=true;
+  S.sc.sequence+=25; S.errors++;
+  showFB(false,'¡Se acabó el tiempo!');
+  setTimeout(()=>{ e3i++; if(e3i<e3Data.length) renderE3(); else{initE4();goTo('s-e4');} },900);
+}
+
+// E4: Escritura
+let e4i=0, e4timer=null, e4tl=15;
+function initE4(){ e4i=0; renderE4(); }
+function renderE4(){
+  clearInterval(e4timer); e4tl=15;
+  const q=e4Data[e4i];
+  document.getElementById('e4-qnum').textContent=`Pregunta ${e4i+1} de ${e4Data.length}`;
+  document.getElementById('e4-prompt').textContent=q.prompt;
+  document.getElementById('e4-word').textContent=q.word;
+  document.getElementById('e4-inp').value='';
+  updE4T();
+  e4timer=setInterval(()=>{ e4tl--; updE4T(); if(e4tl<=0){clearInterval(e4timer);e4Next();} },1000);
+}
+function updE4T(){
+  const el=document.getElementById('e4-cdown');
+  el.textContent=e4tl;
+  el.className='cdown'+(e4tl<=4?' urg':'');
+}
+function e4Next(){
+  clearInterval(e4timer);
+  const written=document.getElementById('e4-inp').value.trim().toLowerCase();
+  const expected=e4Data[e4i].word.toLowerCase();
+  const sim=strSim(written,expected);
+  S.sc.writing += (1-sim)*33.33;
+  if(sim<0.5) S.errors++;
+  e4i++;
+  if(e4i<e4Data.length) renderE4(); else{initE5();goTo('s-e5');}
+}
+function strSim(a,b){
+  if(!a)return 0; if(a===b)return 1;
+  let m=0; const min=Math.min(a.length,b.length);
+  for(let i=0;i<min;i++) if(a[i]===b[i]) m++;
+  return m/Math.max(a.length,b.length);
+}
+
+// E5: Canvas dibujo
+let e5i=0, e5strokes=[], e5start=0, dcColor='#1A1A2E';
+function initE5(){ e5i=0; renderE5(); initCanvas(); }
+function renderE5(){
+  document.getElementById('e5-qnum').textContent=`Letra ${e5i+1} de ${e5Letters.length}`;
+  document.getElementById('e5-target').textContent=e5Letters[e5i];
+  document.getElementById('e5-instr').textContent=`Traza la letra "${e5Letters[e5i].toUpperCase()}" con tu dedo`;
+  clearDraw(); e5strokes=[]; e5start=Date.now();
+}
+function e5Next(){
+  const t=(Date.now()-e5start)/1000;
+  if(e5strokes.length<3||t>25) S.sc.writing+=8;
+  e5i++;
+  if(e5i<e5Letters.length) renderE5(); else computeResult();
+}
+function initCanvas(){
+  const cv=document.getElementById('drawCanvas');
+  cv.width=cv.offsetWidth;
+  const ctx=cv.getContext('2d');
+  ctx.lineWidth=5; ctx.lineCap='round'; ctx.lineJoin='round';
+  let drawing=false,lx=0,ly=0;
+  function pos(e){ const r=cv.getBoundingClientRect(),s=e.touches?e.touches[0]:e; return{x:s.clientX-r.left,y:s.clientY-r.top}; }
+  cv.addEventListener('pointerdown',e=>{drawing=true;const p=pos(e);lx=p.x;ly=p.y;ctx.beginPath();ctx.moveTo(lx,ly);e5strokes.push(1);e.preventDefault();});
+  cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=dcColor;ctx.lineTo(p.x,p.y);ctx.stroke();lx=p.x;ly=p.y;e.preventDefault();});
+  cv.addEventListener('pointerup',()=>drawing=false);
+  cv.addEventListener('pointerleave',()=>drawing=false);
+}
+function setDC(el,c){ dcColor=c; document.querySelectorAll('.dcol').forEach(d=>d.classList.remove('active')); el.classList.add('active'); }
+function clearDraw(){
+  const cv=document.getElementById('drawCanvas');
+  const ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='#F1F5F9'; ctx.lineWidth=1;
+  for(let i=40;i<cv.height;i+=40){ ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(cv.width,i);ctx.stroke(); }
+}
+
+// ==================== RESULTADO FINAL ====================
+function computeResult(){
+  const age=S.age;
+  const ageF = age<=3 ? 0.6 : age<=6 ? 0.8 : 1.0;
+  const base = S.prevProb*7 + S.familyHist*10;
+  let w={visual:.3,auditory:.25,sequence:.2,writing:.15,memory:.1};
+  if(S.group==='baby')  w={visual:.4,auditory:.2,sequence:.2,writing:.0,memory:.2};
+  if(S.group==='pre')   w={visual:.2,auditory:.3,sequence:.2,writing:.1,memory:.2};
+
+  let raw=(S.sc.visual*w.visual + S.sc.auditory*w.auditory + S.sc.sequence*w.sequence + S.sc.writing*w.writing + S.sc.memory*w.memory)*ageF + base;
+  const pct=Math.min(98,Math.max(1,Math.round(raw)));
+  let lvl,emoji,lbl;
+  if(pct<35){lvl='low';emoji='😊';lbl='Riesgo bajo — Sin indicadores significativos';}
+  else if(pct<65){lvl='mid';emoji='🤔';lbl='Riesgo moderado — Algunas señales de alerta';}
+  else{lvl='high';emoji='⚠️';lbl='Riesgo alto — Se recomienda evaluación especializada';}
+
+  document.getElementById('r-circle').innerHTML=emoji;
+  document.getElementById('r-circle').className=`result-circle ${lvl}`;
+  document.getElementById('r-name').textContent=`Resultados de ${S.name}`;
+  document.getElementById('r-pct').textContent=`${pct}%`;
+  document.getElementById('r-pct').className=`result-pct ${lvl}`;
+  document.getElementById('r-sublabel').textContent=lbl;
+  const gf=document.getElementById('r-gauge');
+  gf.className=`gauge-fill ${lvl}`;
+  setTimeout(()=>gf.style.width=`${pct}%`,120);
+
+  // Indicadores por grupo
+  let inds=[];
+  if(S.group==='baby') inds=[
+    {l:'Reconoc. visual',v:S.sc.visual},{l:'Proc. auditivo',v:S.sc.auditory},
+    {l:'Secuencias',v:S.sc.sequence},{l:'Memoria',v:S.sc.memory}
+  ];
+  else if(S.group==='pre') inds=[
+    {l:'Conc. fonológica',v:S.sc.auditory},{l:'Memoria visual',v:S.sc.memory},
+    {l:'Secuencias',v:S.sc.sequence},{l:'Reconoc. silábico',v:S.sc.visual}
+  ];
+  else inds=[
+    {l:'Letras similares',v:S.sc.visual},{l:'Secuencias',v:S.sc.sequence},
+    {l:'Escritura',v:S.sc.writing},{l:'Memoria',v:S.sc.memory}
+  ];
+
+  document.getElementById('r-inds').innerHTML=inds.map(ind=>{
+    const v=Math.min(100,Math.round(ind.v));
+    const col=v<35?'#22C55E':v<65?'#FACC15':'#EF4444';
+    return `<div class="ind">
+      <div class="ind-lbl">${ind.l.toUpperCase()}</div>
+      <div class="ind-bar-wrap"><div class="ind-bar" style="width:${v}%;background:${col}"></div></div>
+      <div class="ind-val" style="color:${col}">${v}%</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('r-recs').innerHTML=getRecs(lvl,S.group).map(r=>
+    `<div class="rec"><div class="rec-h"><span class="rec-icon">${r.i}</span><span class="rec-title">${r.t}</span></div><p class="rec-text">${r.d}</p></div>`
+  ).join('');
+
+  goTo('s-result');
+  if(lvl==='low') launchConfetti();
+}
+
+function getRecs(lvl,grp){
+  const recs=[];
+  if(lvl==='low'){
+    recs.push({i:'🌟',t:'¡Excelente resultado!',d:`${S.name} no mostró indicadores significativos. Sigue estimulando con juegos, cuentos y actividades creativas.`});
+    if(grp==='baby') recs.push({i:'📖',t:'Para seguir estimulando',d:'Lee cuentos ilustrados en voz alta todos los días. Los bebés aprenden mucho de la entonación y los sonidos.'});
+    if(grp==='pre') recs.push({i:'🎵',t:'Canciones y rimas',d:'Las rimas y canciones infantiles fortalecen la conciencia fonológica de manera natural y divertida.'});
+    if(grp==='school') recs.push({i:'📚',t:'Lectura diaria',d:'15 minutos de lectura diaria en voz alta con tu hijo/a hace una gran diferencia a largo plazo.'});
+  } else if(lvl==='mid'){
+    recs.push({i:'🔍',t:'Seguimiento recomendado',d:`Se detectaron algunos indicadores leves. Habla con el/la docente de ${S.name} y mantente atento al desempeño escolar.`});
+    if(grp==='baby') recs.push({i:'🧩',t:'Estimulación temprana',d:'Juegos de clasificación, puzles simples y nombrar objetos en el entorno cotidiano ayudan al desarrollo cognitivo.'});
+    if(grp==='pre') recs.push({i:'🔤',t:'Juegos de sílabas',d:'Palmadas por sílabas, adivinanzas de palabras y cuentos con rima son excelentes ejercicios.'});
+    if(grp==='school') recs.push({i:'✏️',t:'Ejercicios escritura',d:'Dictados breves, copia de texto y escritura creativa sin presión. Usa papel cuadriculado para orientación espacial.'});
+    recs.push({i:'👩‍⚕️',t:'Consulta opcional',d:'Si las dificultades persisten más de 3 meses, considera una evaluación con psicopedagogo.'});
+  } else {
+    recs.push({i:'⚠️',t:'Evaluación profesional recomendada',d:`Los resultados sugieren posibles indicadores de trastorno lectoescritor. Consulta con un especialista lo antes posible.`});
+    recs.push({i:'👨‍⚕️',t:'¿Con quién consultar?',d:'Psicopedagogo, neuropsicólogo infantil o logopeda. Una detección temprana hace una enorme diferencia en el desarrollo.'});
+    recs.push({i:'🏫',t:'Apoyo escolar',d:'Comunícate con el orientador del colegio. Existen adaptaciones curriculares que pueden ayudar a tu hijo/a.'});
+    recs.push({i:'❤️',t:'Apoyo emocional',d:'Los trastornos de aprendizaje NO son falta de inteligencia. Refuerza siempre la autoestima y el esfuerzo de tu hijo/a.'});
+  }
+  return recs;
+}
+
+function restart(){
+  Object.assign(S,{name:'',age:0,prevProb:0,familyHist:0,group:'',sc:{visual:0,auditory:0,sequence:0,writing:0,memory:0},rt:[],errors:0});
+  document.getElementById('childName').value='';
+  document.getElementById('childAge').value='';
+  document.getElementById('age-group-preview').style.display='none';
+  goTo('s-welcome');
+}
+</script>
+</body>
+</html>
